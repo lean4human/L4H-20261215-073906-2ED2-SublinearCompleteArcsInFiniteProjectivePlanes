@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-073906-2ED2-SublinearCompleteArcsInFiniteProjectivePlanes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2ffbff3c4093f49a3e3de1ca6597fa1be00528cfc6b00840719d383100f87a17",
+      "source": {
+        "revision": "6babe16b83e19482f54c06c7ffa186841fc7b179",
+        "path": "README.md",
+        "sha256": "d0aba5f4aba58fb532c479541f67f8010b102c5f764abd49bc3e015aeb69ad36",
+        "authors": [
+          "P. Erdős",
+          "J. Larson"
+        ],
+        "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 134, final paragraph, the yes-or-no question about complete arcs of size little-o of the square root of the point count.",
+        "prior_credit": "Erdős and Larson asked the asymptotic question. J. H. Kim and V. H. Vu gave an affirmative answer in every finite projective plane of sufficiently large order, by proving a bound of the square root of the order times a fixed power of its logarithm."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every sufficiently large finite projective plane admit a complete arc of size $o(\\sqrt n)$, uniformly as its number of points $n$ grows? Equivalently, for every real $\\varepsilon>0$, does there exist a threshold $U$ such that every projective plane of order $u\\ge U$ has a complete arc of size at most $\\varepsilon\\sqrt n$?",
+          "title": "Sublinear complete arcs in finite projective planes",
+          "value": "Records the asymptotic threshold for complete arcs in the original question and supports verification of the universal finite-plane bound."
+        },
+        "zh": {
+          "statement": "有限射影平面能否总有一条大小为 $o(\\sqrt n)$ 的完备弧，其中 $n$ 为总点数且这个渐近界对各平面一致？等价地，是否对每个实数 $\\varepsilon>0$ 都存在阈值 $U$，使每个阶为 $u\\ge U$ 的射影平面都有一条大小至多为 $\\varepsilon\\sqrt n$ 的完备弧？",
+          "title": "有限射影平面中相对于阶数为次线性大小的完备弧",
+          "value": "固定原文的完备弧渐近阈值，以便验证结果覆盖任意有限射影平面。"
+        }
+      }
+    }
+  }
 }
