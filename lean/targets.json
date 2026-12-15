@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2ffbff3c4093f49a3e3de1ca6597fa1be00528cfc6b00840719d383100f87a17",
-      "source": {
-        "revision": "9076768577a4ac81bf74a92b7ee30a4428ed055e",
-        "path": "README.md",
-        "sha256": "9aa052a6858b72f3f0b09dd1c0fcfddf137b4fcc38323a90a1bc4053e007a38b",
-        "authors": [
-          "P. Erdős",
-          "J. Larson"
-        ],
-        "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 134, final paragraph, the yes-or-no question about complete arcs of size little-o of the square root of the point count.",
-        "prior_credit": "Erdős and Larson asked the asymptotic question. J. H. Kim and V. H. Vu gave an affirmative answer in every finite projective plane of sufficiently large order, by proving a bound of the square root of the order times a fixed power of its logarithm."
-      },
       "reading": {
         "en": {
           "statement": "Does every sufficiently large finite projective plane admit a complete arc of size $o(\\sqrt n)$, uniformly as its number of points $n$ grows? Equivalently, for every real $\\varepsilon>0$, does there exist a threshold $U$ such that every projective plane of order $u\\ge U$ has a complete arc of size at most $\\varepsilon\\sqrt n$?",
@@ -36,7 +23,44 @@
           "title": "有限射影平面中相对于阶数为次线性大小的完备弧",
           "value": "固定原文的完备弧渐近阈值，以便验证结果覆盖任意有限射影平面。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "u=U 纳入量词。u≥2 保证排除退化情形。某阶无平面时，该阶没有有效线系，阈值仍覆盖其他各阶。ε 可任意小且为正。",
+        "correspondence": {
+          "conclusion": "该线系存在一个极大弧，其实数基数至多为 ε√(u²+u+1)。",
+          "correspondence": "标号可把每个给定平面的点和线搬到 Lean 的有限集合。相异两点唯一关联与定长线推出其余射影平面公理。极大性等价于任一外点都被某条割线覆盖。",
+          "definitions": "阶 u 的点数为 u²+u+1。每线 u+1 点，相异两点恰定一线。弧的每线交集至多两点，完备弧是按包含关系极大的弧。",
+          "hypotheses": "对每个正实数 ε 取自然数 U，再考虑一切自然数 u≥max(2,U) 及满足关联公理的任一线系。",
+          "reviewer": "site-review-xLO2Fl2wLHDMeXWmKR1FTIy7-oGqAPdPuSSVFLRievg",
+          "scope": "该目标对应小 o 的是非子问。原段另问最小 k 的一般确定或估计及 Lemma 2 的指数问题。Kim–Vu 的统一上界回答冻结子问。 https://web.archive.org/web/20070418170641id_/http://research.microsoft.com/theory/jehkim/papers/arc.pdf#page=3",
+          "source_statement": "P. Erdős 与 J. Larson，Annals of Discrete Mathematics 15 (1982), 129–134，印刷第 134 页末段（PDF 第 6 页）。原句 “Is k = o(n^{1/2}) possible ?” 中的上标在此转写为 TeX。该段将 k 定为无三点共线的极大点集的大小。 https://users.renyi.hu/~p_erdos/1982-13.pdf#page=6"
+        },
+        "dependencies": "冻结声明导入 Mathlib，使用 Fin、Finset、实数及 Real.sqrt。书面肯定解使用 Kim–Vu 定理 1.1，再由固定次幂的对数除以 √u 趋于零得到统一阈值。形式验收以题仓正式 CI 回执为准。 https://web.archive.org/web/20070418170641id_/http://research.microsoft.com/theory/jehkim/papers/arc.pdf#page=3",
+        "domains": "ε 为正实数，U 与 u 为自然数。点的类型是 Fin (u²+u+1)。线、线系和弧均为相应的有限集合。",
+        "evidence": {
+          "audit_sha256": "7694c433591cdeb5161ec698b8a6a6d6f9df93ac7da329cb5e91993568f143aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b0d3afbd6c83f827c5f2354a0eeed087494689970ca28e893c86cf435b95801"
+        },
+        "nonvacuity": "对任意大的素数幂 u，都存在有限域上的射影平面。任意有效平面的空弧可在有限步内扩张为完备弧，尺寸限制仍是实质条件。",
+        "preparer": "site-publication-9076768577a4ac81bf74a92b7ee30a4428ed055e",
+        "reviewer": "site-review-xLO2Fl2wLHDMeXWmKR1FTIy7-oGqAPdPuSSVFLRievg",
+        "source_sha256": "9aa052a6858b72f3f0b09dd1c0fcfddf137b4fcc38323a90a1bc4053e007a38b",
+        "target_digest": "2ffbff3c4093f49a3e3de1ca6597fa1be00528cfc6b00840719d383100f87a17"
+      },
+      "source": {
+        "authors": [
+          "P. Erdős",
+          "J. Larson"
+        ],
+        "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 134, final paragraph, the yes-or-no question about complete arcs of size little-o of the square root of the point count.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Larson asked the asymptotic question. J. H. Kim and V. H. Vu gave an affirmative answer in every finite projective plane of sufficiently large order, by proving a bound of the square root of the order times a fixed power of its logarithm.",
+        "revision": "9076768577a4ac81bf74a92b7ee30a4428ed055e",
+        "sha256": "9aa052a6858b72f3f0b09dd1c0fcfddf137b4fcc38323a90a1bc4053e007a38b"
+      },
+      "state": "ready",
+      "target_digest": "2ffbff3c4093f49a3e3de1ca6597fa1be00528cfc6b00840719d383100f87a17"
     }
   }
 }

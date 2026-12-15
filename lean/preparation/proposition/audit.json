@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "包含 u=U。不存在平面的阶使该阶上的条件命题成立。",
+      "clause": "uniform-quantifiers",
+      "conclusion": "阈值 U 只依赖于 ε。各平面可以分别选择所需的弧。",
+      "definitions": "固定阶上的任一有限平面均可将点标号为 Fin (PointCount u)，再把线集搬到该点型。",
+      "dependencies": "第 134 页先取一个给定的有限几何，再问最小完备弧能否为小 o。定理 1.1 同样把绝对阈值放在平面量词之前。",
+      "hypotheses": "ε>0，u≥2，u≥U，且线系满足 IsPlane。",
+      "nonvacuity": "任何素数幂阶都可用有限域构造射影平面，因而有任意大的有效实例。",
+      "quantifiers": "对每个正实数 ε，先选一个自然数 U，再量化所有足够大的阶及该阶的所有有效线系。",
+      "scope_and_credit": "对原刊一般有限几何作统一渐近表述。前文构造中的笛沙格选择与素数间隙条件仅属于块设计论证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "u=2 时有七点，任意更大的阈值可排除有限多个小阶。",
+      "clause": "order-and-point-count",
+      "conclusion": "原文的 n 是总点数。u ≤ √n ≤ u+1，故按 u 或按 n 越过阈值给出相同的渐近范围。",
+      "definitions": "PointCount u 定义点数。Fin (PointCount u) 有恰好这么多点。",
+      "dependencies": "印刷第 129 页定义有限几何的 n 与线大小，第 134 页在提问中重申 n=u²+u+1。",
+      "hypotheses": "阶 u 为至少二的自然数，投影平面的点和线同为 u²+u+1 个，并满足登记的关联条件。",
+      "nonvacuity": "例如法诺平面给出 u=2 的实例，素数幂构造给出无界的阶。",
+      "quantifiers": "每个允许的自然数阶 u 决定唯一的点数 n。",
+      "scope_and_credit": "归于 Erdős–Larson 的点数参数。Kim–Vu 的 q 对应此处的 u。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从一线外选出第三点构成三角形，再从三边的并集外选第四点。三边只占 3u 点，而 n−3u=(u−1)²>0。",
+      "clause": "projective-plane-incidence",
+      "conclusion": "过一点的线把其他点分成每组 u 点，故每点在 u+1 条线上。数关联对得同样多的线与点。固定一线，其各点上的其他线合计恰为其余所有线，故两条相异线恰交于一点。",
+      "definitions": "线系是点的有限子集组成的有限集合。点在线上由成员关系表示。",
+      "dependencies": "原刊印刷第 129 页的成对唯一性及参数。Kim–Vu 作者稿第 1 页也给出这两项公理及其推论。",
+      "hypotheses": "有 u²+u+1 个点，且 u≥2。",
+      "nonvacuity": "法诺平面和更大阶的有限域例子都满足两条关联公理。",
+      "quantifiers": "线大小约束适用于每条指定的线。唯一性约束适用于每一对相异点。",
+      "scope_and_credit": "关联公理覆盖所有满足条件的有限射影平面。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集和两点集满足弧条件，可由完备性条款排除。",
+      "clause": "arc",
+      "conclusion": "IsArc 与原文的无三点共线条件等价。",
+      "definitions": "points 与 line 均为 Finset。交集至少三个元素恰表示有三个相异弧点共线。",
+      "dependencies": "依赖线系的点集表示和有限集基数。",
+      "hypotheses": "候选弧为这个固定有限射影平面的点子集。测量交点时遍历登记的每条直线。",
+      "nonvacuity": "至少二阶的平面有非共线三点，三点组成一条弧。有限性允许将任一弧扩张至极大弧。",
+      "quantifiers": "对每一条线分别限制与所选点集的交集大小。",
+      "scope_and_credit": "对应 Erdős–Larson 第 134 页的 “no three of which are on a line”。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 larger 等于 points。两个点可用其连线外的第三点扩张，故两点集不完备。",
+      "clause": "complete",
+      "conclusion": "任何外点若不在割线上便可单独加入。若每个外点在割线上，则加入任何外点都造成三点共线。弧至少含三点才会极大，故弧内点也在割线上。",
+      "definitions": "原点集先满足 IsArc。后续全称式编码按包含关系极大。",
+      "dependencies": "印刷第 134 页的 'maximal set' 与紧随其后的割线覆盖解释。Kim–Vu 作者稿第 2 页也给出等价表述。",
+      "hypotheses": "原点集与扩张点集使用同一线系与点型。",
+      "nonvacuity": "有限点集保证任意弧可扩张到一个完备弧。尺寸仍由独立的上界条款约束。",
+      "quantifiers": "对同一平面的每个候选超集，若包含原点集且仍为弧，则两者相等。",
+      "scope_and_credit": "对应原刊的按包含关系极大。求最小完备弧的精确大小属于同段较宽的问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "弱不等式与严格不等式在此渐近问题上等价。弱界应用于 ε/2 即可得到 ε 的严格界。",
+      "clause": "little-o-bound",
+      "conclusion": "每个正 ε 都有统一阈值使弧大小至多 ε√n。Kim–Vu 的比值至多 (log u)^c/√u，趋于零。",
+      "definitions": "points.card 转为实数。归一化分母是总点数的平方根。",
+      "dependencies": "用 n≥u² 和固定 c 的对数幂小于任意正幂。Kim–Vu 定理 1.1 提供统一上界。",
+      "hypotheses": "任取严格正的实数 ε 后选定自然数 U，并只考虑阶 u 至少为二且达到 U 的有限射影平面。",
+      "nonvacuity": "由于大阶平面确实存在，命题要求在无界的阶上提供完备弧。",
+      "quantifiers": "对任一满足条件的平面，存在同时满足无三点共线、完备性及所述上界的一组点。",
+      "scope_and_credit": "录入 Erdős–Larson 关于小 o 的是非子问。Kim–Vu 提供后来的书面肯定解。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b0d3afbd6c83f827c5f2354a0eeed087494689970ca28e893c86cf435b95801",
+  "repository": "lean4human/L4H-20261215-073906-2ED2-SublinearCompleteArcsInFiniteProjectivePlanes",
+  "reviewer_operation": "site-review-xLO2Fl2wLHDMeXWmKR1FTIy7-oGqAPdPuSSVFLRievg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊的 n=u²+u+1、无三点共线、极大性与割线覆盖解释一起固定问题的对象。令 m(P) 为有限平面 P 的最小完备弧基数，原子问等价于 m(P)/√n 对所有 P 一致趋于零。冻结命题恰表达这个条件。若证其否定，则存在 ε>0，使每个阈值之后都有某个平面的所有完备弧均大于 ε√n，亦完整回答该是非子问。原刊在此提出问题。Kim–Vu 作者稿定理 1.1 对任意充分大阶 u 给出同一指数 c 的 √u(log u)^c，上界除以 √n 至多为 (log u)^c/√u，故肯定回答。作者稿第 3.3 节与第 5 节给出了从随机构造到其上界的论证。 https://users.renyi.hu/~p_erdos/1982-13.pdf#page=6 https://web.archive.org/web/20070418170641id_/http://research.microsoft.com/theory/jehkim/papers/arc.pdf#page=3",
+  "source_digest": "9aa052a6858b72f3f0b09dd1c0fcfddf137b4fcc38323a90a1bc4053e007a38b",
+  "target_id": "proposition"
+}
