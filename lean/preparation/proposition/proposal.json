@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every real $\\varepsilon>0$, does there exist a threshold $U$ such that every projective plane of order $u\\ge U$",
+      "id": "uniform-quantifiers",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n    ∃ U : ℕ, ∀ u : ℕ, 2 ≤ u → U ≤ u →\n      ∀ lines : Finset (Finset (Fin (ErdosLarsonArcTarget.PointCount u))),\n        ErdosLarsonArcTarget.IsPlane (u := u) lines →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "阶为 $u\\ge 2$ 的有限射影平面有 $n=u^2+u+1$ 个点。",
+      "id": "order-and-point-count",
+      "lean_fragment": "def ErdosLarsonArcTarget.PointCount (u : ℕ) : ℕ :=\n  u * u + u + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each line consists of $u+1$ points and two distinct points determine exactly one line.",
+      "id": "projective-plane-incidence",
+      "lean_fragment": "(∀ line ∈ lines, line.card = u + 1) ∧\n    ∀ x y : Fin (ErdosLarsonArcTarget.PointCount u), x ≠ y →\n      ∃! line : Finset (Fin (ErdosLarsonArcTarget.PointCount u)),\n        line ∈ lines ∧ x ∈ line ∧ y ∈ line",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An arc is a point set with no three collinear points.",
+      "id": "arc",
+      "lean_fragment": "∀ line ∈ lines, (points ∩ line).card ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "按包含关系极大的弧称为完备弧。",
+      "id": "complete",
+      "lean_fragment": "(∀ larger : Finset (Fin (ErdosLarsonArcTarget.PointCount u)),\n              points ⊆ larger →\n              ErdosLarsonArcTarget.IsArc (u := u) lines larger → larger = points)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has a complete arc of size at most $\\varepsilon\\sqrt n$?",
+      "id": "little-o-bound",
+      "lean_fragment": "(points.card : ℝ) ≤ ε * Real.sqrt (ErdosLarsonArcTarget.PointCount u : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9076768577a4ac81bf74a92b7ee30a4428ed055e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the uniform threshold and the existence of an inclusion-maximal arc through the incidence relation of the given plane.",
+      "credit": "P. Erdős and J. Larson posed the question on printed page 134 in 1982. J. H. Kim and V. H. Vu proved that every plane of sufficiently large order has a complete arc bounded by the square root of the order times a fixed power of its logarithm.",
+      "motivation": "Ask how small a maximal arc can be in a general finite projective plane. Erdős and Larson ask whether its size can be negligible compared with the square root of the point count across all sufficiently large planes.",
+      "statement": "Does every sufficiently large finite projective plane admit a complete arc of size $o(\\sqrt n)$, uniformly as its number of points $n$ grows? Equivalently, for every real $\\varepsilon>0$, does there exist a threshold $U$ such that every projective plane of order $u\\ge U$ has a complete arc of size at most $\\varepsilon\\sqrt n$?",
+      "title": "Sublinear complete arcs in finite projective planes"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题用点线关联和集合包含关系表达完备性，并明确给出对所有平面统一的渐近阈值。",
+      "credit": "P. Erdős 与 J. Larson 于 1982 年在原刊第 134 页提出子问。J. H. Kim 与 V. H. Vu 证明，任意充分大阶的平面都有完备弧，其大小至多为阶的平方根乘以对数的固定次幂。",
+      "motivation": "在一般有限射影平面中，按包含关系极大的弧可以有多小？原刊询问，对所有充分大的平面，能否将完备弧的大小统一控制在总点数平方根的小 o 量级。",
+      "statement": "有限射影平面能否总有一条大小为 $o(\\sqrt n)$ 的完备弧，其中 $n$ 为总点数且这个渐近界对各平面一致？等价地，是否对每个实数 $\\varepsilon>0$ 都存在阈值 $U$，使每个阶为 $u\\ge U$ 的射影平面都有一条大小至多为 $\\varepsilon\\sqrt n$ 的完备弧？",
+      "title": "有限射影平面中相对于阶数为次线性大小的完备弧"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-073906-2ED2-SublinearCompleteArcsInFiniteProjectivePlanes",
+  "review_scope": {
+    "boundary_cases": "u=U 纳入量词。u≥2 保证排除退化情形。某阶无平面时，该阶没有有效线系，阈值仍覆盖其他各阶。ε 可任意小且为正。",
+    "correspondence": {
+      "conclusion": "该线系存在一个极大弧，其实数基数至多为 ε√(u²+u+1)。",
+      "correspondence": "标号可把每个给定平面的点和线搬到 Lean 的有限集合。相异两点唯一关联与定长线推出其余射影平面公理。极大性等价于任一外点都被某条割线覆盖。",
+      "definitions": "阶 u 的点数为 u²+u+1。每线 u+1 点，相异两点恰定一线。弧的每线交集至多两点，完备弧是按包含关系极大的弧。",
+      "hypotheses": "对每个正实数 ε 取自然数 U，再考虑一切自然数 u≥max(2,U) 及满足关联公理的任一线系。",
+      "reviewer": "site-review-xLO2Fl2wLHDMeXWmKR1FTIy7-oGqAPdPuSSVFLRievg",
+      "scope": "该目标对应小 o 的是非子问。原段另问最小 k 的一般确定或估计及 Lemma 2 的指数问题。Kim–Vu 的统一上界回答冻结子问。 https://web.archive.org/web/20070418170641id_/http://research.microsoft.com/theory/jehkim/papers/arc.pdf#page=3",
+      "source_statement": "P. Erdős 与 J. Larson，Annals of Discrete Mathematics 15 (1982), 129–134，印刷第 134 页末段（PDF 第 6 页）。原句 “Is k = o(n^{1/2}) possible ?” 中的上标在此转写为 TeX。该段将 k 定为无三点共线的极大点集的大小。 https://users.renyi.hu/~p_erdos/1982-13.pdf#page=6"
+    },
+    "dependencies": "冻结声明导入 Mathlib，使用 Fin、Finset、实数及 Real.sqrt。书面肯定解使用 Kim–Vu 定理 1.1，再由固定次幂的对数除以 √u 趋于零得到统一阈值。形式验收以题仓正式 CI 回执为准。 https://web.archive.org/web/20070418170641id_/http://research.microsoft.com/theory/jehkim/papers/arc.pdf#page=3",
+    "domains": "ε 为正实数，U 与 u 为自然数。点的类型是 Fin (u²+u+1)。线、线系和弧均为相应的有限集合。",
+    "nonvacuity": "对任意大的素数幂 u，都存在有限域上的射影平面。任意有效平面的空弧可在有限步内扩张为完备弧，尺寸限制仍是实质条件。",
+    "preparer": "site-publication-9076768577a4ac81bf74a92b7ee30a4428ed055e",
+    "reviewer": "site-review-xLO2Fl2wLHDMeXWmKR1FTIy7-oGqAPdPuSSVFLRievg",
+    "source_sha256": "9aa052a6858b72f3f0b09dd1c0fcfddf137b4fcc38323a90a1bc4053e007a38b",
+    "target_digest": "2ffbff3c4093f49a3e3de1ca6597fa1be00528cfc6b00840719d383100f87a17"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "P. Erdős",
+      "J. Larson"
+    ],
+    "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 134, final paragraph, the yes-or-no question about complete arcs of size little-o of the square root of the point count.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Larson asked the asymptotic question. J. H. Kim and V. H. Vu gave an affirmative answer in every finite projective plane of sufficiently large order, by proving a bound of the square root of the order times a fixed power of its logarithm.",
+    "revision": "9076768577a4ac81bf74a92b7ee30a4428ed055e",
+    "sha256": "9aa052a6858b72f3f0b09dd1c0fcfddf137b4fcc38323a90a1bc4053e007a38b"
+  },
+  "source_digest": "9aa052a6858b72f3f0b09dd1c0fcfddf137b4fcc38323a90a1bc4053e007a38b",
+  "sources": {
+    "README.md": {
+      "sha256": "9aa052a6858b72f3f0b09dd1c0fcfddf137b4fcc38323a90a1bc4053e007a38b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ErdosLarsonArcTarget.PointCount (u : ℕ) : ℕ :=\n  u * u + u + 1\n\ndef ErdosLarsonArcTarget.IsPlane {u : ℕ}\n    (lines : Finset (Finset (Fin (ErdosLarsonArcTarget.PointCount u)))) : Prop :=\n  (∀ line ∈ lines, line.card = u + 1) ∧\n    ∀ x y : Fin (ErdosLarsonArcTarget.PointCount u), x ≠ y →\n      ∃! line : Finset (Fin (ErdosLarsonArcTarget.PointCount u)),\n        line ∈ lines ∧ x ∈ line ∧ y ∈ line\n\ndef ErdosLarsonArcTarget.IsArc {u : ℕ}\n    (lines : Finset (Finset (Fin (ErdosLarsonArcTarget.PointCount u))))\n    (points : Finset (Fin (ErdosLarsonArcTarget.PointCount u))) : Prop :=\n  ∀ line ∈ lines, (points ∩ line).card ≤ 2\n\n/-- Erdős and Larson, 1982, printed page 134, the small complete arc question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ U : ℕ, ∀ u : ℕ, 2 ≤ u → U ≤ u →\n      ∀ lines : Finset (Finset (Fin (ErdosLarsonArcTarget.PointCount u))),\n        ErdosLarsonArcTarget.IsPlane (u := u) lines →\n        ∃ points : Finset (Fin (ErdosLarsonArcTarget.PointCount u)),\n          ErdosLarsonArcTarget.IsArc (u := u) lines points ∧\n            (∀ larger : Finset (Fin (ErdosLarsonArcTarget.PointCount u)),\n              points ⊆ larger →\n              ErdosLarsonArcTarget.IsArc (u := u) lines larger → larger = points) ∧\n            (points.card : ℝ) ≤ ε * Real.sqrt (ErdosLarsonArcTarget.PointCount u : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "2ffbff3c4093f49a3e3de1ca6597fa1be00528cfc6b00840719d383100f87a17"
+  },
+  "target_id": "proposition"
+}
